@@ -13,6 +13,7 @@ import (
 	"vyking-task/internal/database/seed"
 	"vyking-task/internal/repository"
 	pService "vyking-task/internal/service/player"
+	tService "vyking-task/internal/service/tournament"
 )
 
 func main() {
@@ -52,8 +53,11 @@ func main() {
 
 	playerRepo := repository.NewPlayerRepository(db)
 	playerService := pService.NewPlayerService(playerRepo)
+	tournamentRepo := repository.NewTournamentRepository(db)
+	tournamentService := tService.NewTournamentService(tournamentRepo)
 
 	handler.NewPlayerHandler(e, playerService)
+	handler.NewTournamentHandler(e, tournamentService)
 
 	e.GET("/swagger/*", echoSwagger.WrapHandler)
 
