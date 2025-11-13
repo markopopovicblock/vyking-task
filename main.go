@@ -2,10 +2,17 @@ package main
 
 import (
 	"fmt"
+	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v4/middleware"
+	echoSwagger "github.com/swaggo/echo-swagger"
 	"log"
 	"os"
+	customMiddleware "vyking-task/cmd/middleware"
+	"vyking-task/internal/api/handler"
 	"vyking-task/internal/database"
 	"vyking-task/internal/database/seed"
+	"vyking-task/internal/repository"
+	pService "vyking-task/internal/service/player"
 )
 
 func main() {
@@ -35,4 +42,20 @@ func main() {
 	default:
 		fmt.Println("Unknown command:", command)
 	}
+
+	e := echo.New()
+
+	e.Use(middleware.Logger())
+	e.Use(middleware.Recover())
+
+	e.HTTPErrorHandler = customMiddleware.HttpErrorHandler
+
+	playerRepo := repository.NewPlayerRepository(db)
+	playerService := pService.NewPlayerService(playerRepo)
+
+	handler.NewPlayerHandler(e, playerService)
+
+	e.GET("/swagger/*", echoSwagger.WrapHandler)
+
+	e.Logger.Fatal(e.Start(":1323"))
 }
