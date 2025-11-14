@@ -1,0 +1,1 @@
+DROP PROCEDURE IF EXISTS tournament_distribute_prizes;
