@@ -247,7 +247,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: Add a tournament
+      description: Finish a tournament
       parameters:
       - description: Tournament data
         in: body
@@ -274,7 +274,7 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/middleware.Error'
-      summary: Create a tournament
+      summary: Finish a tournament by ID
       tags:
       - Tournaments
   /tournaments/{id}:
@@ -308,6 +308,39 @@ paths:
           schema:
             $ref: '#/definitions/middleware.Error'
       summary: Show a tournament
+      tags:
+      - Tournaments
+  /tournaments/finish/{id}:
+    post:
+      consumes:
+      - application/json
+      description: Add a tournament
+      parameters:
+      - description: Tournament ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Tournament'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/middleware.Error'
+      summary: Create a tournament
       tags:
       - Tournaments
 swagger: "2.0"
