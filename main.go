@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"github.com/joho/godotenv"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 	echoSwagger "github.com/swaggo/echo-swagger"
@@ -19,11 +20,24 @@ import (
 func main() {
 	fmt.Println("Hello Vyking!")
 
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("Error loading .env file")
+	}
+
+	port := os.Getenv("PORT")
+	driver := os.Getenv("DB_DRIVER")
+	username := os.Getenv("DB_USERNAME")
+	password := os.Getenv("DB_PASSWORD")
+	host := os.Getenv("DB_HOST")
+	dbPort := os.Getenv("DB_PORT")
+	dbName := os.Getenv("DB_NAME")
+
 	if len(os.Args) < 2 {
 		fmt.Println("Usage: go run main.go [seed|run]")
 		return
 	}
-	db := database.CreateConn()
+	db := database.CreateConn(driver, username, password, host, dbPort, dbName)
 	defer db.Close()
 
 	command := os.Args[1]
@@ -61,5 +75,5 @@ func main() {
 
 	e.GET("/swagger/*", echoSwagger.WrapHandler)
 
-	e.Logger.Fatal(e.Start(":1323"))
+	e.Logger.Fatal(e.Start(":" + port))
 }

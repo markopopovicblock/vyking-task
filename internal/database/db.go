@@ -36,8 +36,16 @@ func runMigrations(db *sql.DB) error {
 	return nil
 }
 
-func CreateConn() *sql.DB {
-	db, err := sql.Open("mysql", "root:root@tcp(localhost:3306)/vyking?parseTime=true")
+func CreateConn(driver string, username string, password string, host string, dbPort string, dbName string) *sql.DB {
+	dsn := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true",
+		username,
+		password,
+		host,
+		dbPort,
+		dbName,
+	)
+
+	db, err := sql.Open(driver, dsn)
 	if err != nil {
 		log.Fatal(err.Error())
 	} else {
