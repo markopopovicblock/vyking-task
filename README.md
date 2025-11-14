@@ -4,7 +4,7 @@
 
 ### 1. Note about Environment Variables
 
-For simplicity of starting the project i've left .env file with all of the variables on github, but i production environment that should not be the case
+For simplicity of starting the project i've left .env file with all of the variables on github, but in production environment that should not be the case
 
 ### 2. Command
 
@@ -31,7 +31,7 @@ There are multiple migration sql scripts that will run on project start, as well
 
     Stored procedure acts like a function that is executed when a tournament ends.
 
-By adding the joinedAt column, we resolved an edge case where two players could have identical bets. In such a situation, we can determine the winner by who joined first (in reality, there might instead be prize sharing or another factor besides joinedAt)
+By adding the joinedAt column, we resolved an edge case where two players could have identical bets. In such a situation, we can determine the winner by who joined first (in reality, there might instead be prize sharing or another factor besides joined_at)
 
 
 #### Optimization:
