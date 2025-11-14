@@ -37,7 +37,7 @@ func runMigrations(db *sql.DB) error {
 }
 
 func CreateConn() *sql.DB {
-	db, err := sql.Open("mysql", "root:root@tcp(localhost:3306)/vyking")
+	db, err := sql.Open("mysql", "root:root@tcp(localhost:3306)/vyking?parseTime=true")
 	if err != nil {
 		log.Fatal(err.Error())
 	} else {

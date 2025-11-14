@@ -31,9 +31,9 @@ func NewTournamentHandler(e *echo.Echo, service domain.TournamentService) {
 // @Param        page      query     int     false  "Page number"  default(1)
 // @Param        per_page  query     int     false  "Tournaments per page"  default(10)
 // @Success      200  {object}  []domain.Tournament
-// @Failure      400  {object}  middlewares.Error
-// @Failure      404  {object}  middlewares.Error
-// @Failure      500  {object}  middlewares.Error
+// @Failure      400  {object}  middleware.Error
+// @Failure      404  {object}  middleware.Error
+// @Failure      500  {object}  middleware.Error
 // @Router       /tournaments [get]
 func (h *TournamentHandler) GetTournaments(c echo.Context) error {
 	page, _ := strconv.Atoi(c.QueryParam("page"))
@@ -61,9 +61,9 @@ func (h *TournamentHandler) GetTournaments(c echo.Context) error {
 // @Produce      json
 // @Param        id   path      int  true  "Tournament ID"
 // @Success      200  {object}  domain.Tournament
-// @Failure      400  {object}  middlewares.Error
-// @Failure      404  {object}  middlewares.Error
-// @Failure      500  {object}  middlewares.Error
+// @Failure      400  {object}  middleware.Error
+// @Failure      404  {object}  middleware.Error
+// @Failure      500  {object}  middleware.Error
 // @Router       /tournaments/{id} [get]
 func (h *TournamentHandler) GetTournamentByID(c echo.Context) error {
 	id, _ := strconv.ParseInt(c.Param("id"), 10, 64)
@@ -85,9 +85,9 @@ func (h *TournamentHandler) GetTournamentByID(c echo.Context) error {
 // @Produce      json
 // @Param        tournament  body      domain.Tournament  true  "Tournament data"
 // @Success      200  {object}  domain.Tournament
-// @Failure      400  {object}  middlewares.Error
-// @Failure      404  {object}  middlewares.Error
-// @Failure      500  {object}  middlewares.Error
+// @Failure      400  {object}  middleware.Error
+// @Failure      404  {object}  middleware.Error
+// @Failure      500  {object}  middleware.Error
 // @Router       /tournaments [post]
 func (h *TournamentHandler) CreateTournament(c echo.Context) error {
 	var tournament domain.Tournament
