@@ -2,6 +2,7 @@ package tournament
 
 import (
 	"errors"
+	"fmt"
 	"vyking-task/internal/domain"
 )
 
@@ -30,4 +31,33 @@ func (s *tournamentService) AddTournament(tournament *domain.Tournament) error {
 		return errors.New("name is required")
 	}
 	return s.repo.Create(tournament)
+}
+
+func (s *tournamentService) FinishTournamentByID(id int64) (*domain.Tournament, error) {
+	if id <= 0 {
+		return nil, errors.New("invalid ID")
+	}
+
+	tx, err := s.repo.Begin()
+	if err != nil {
+		return nil, err
+	}
+
+	tournament, err := s.repo.Finish(tx, id)
+	if err != nil {
+		tx.Rollback()
+		return nil, err
+	}
+
+	err = s.repo.DistributePrizeTx(tx, id)
+	if err != nil {
+		tx.Rollback()
+		return nil, fmt.Errorf("failed to distribute prizes: %w", err)
+	}
+
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+
+	return tournament, nil
 }

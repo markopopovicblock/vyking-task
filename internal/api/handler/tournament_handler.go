@@ -19,6 +19,7 @@ func NewTournamentHandler(e *echo.Echo, service domain.TournamentService) {
 		tournaments.GET("", h.GetTournaments)
 		tournaments.GET("/:id", h.GetTournamentByID)
 		tournaments.POST("", h.CreateTournament)
+		tournaments.POST("/finish/:id", h.FinishTournamentByID)
 	}
 }
 
@@ -100,4 +101,20 @@ func (h *TournamentHandler) CreateTournament(c echo.Context) error {
 	}
 
 	return c.JSON(http.StatusCreated, tournament)
+}
+
+func (h *TournamentHandler) FinishTournamentByID(c echo.Context) error {
+	id, _ := strconv.ParseInt(c.Param("id"), 10, 64)
+	tournament, err := h.service.GetTournamentByID(id)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if tournament == nil {
+		return echo.NewHTTPError(http.StatusNotFound, "tournament not found")
+	}
+	t, err := h.service.FinishTournamentByID(id)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	return c.JSON(http.StatusOK, t)
 }

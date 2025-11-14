@@ -53,3 +53,30 @@ func (r *tournamentRepository) Create(tournament *domain.Tournament) error {
 	tournament.ID = id
 	return nil
 }
+
+func (r *tournamentRepository) Finish(tx *sql.Tx, id int64) (*domain.Tournament, error) {
+	_, err := tx.Exec("UPDATE tournament SET end_date = CURRENT_TIMESTAMP WHERE id = ?", id)
+	if err != nil {
+		return nil, err
+	}
+
+	var t domain.Tournament
+	err = tx.QueryRow("SELECT id, name, prize, start_date, end_date FROM tournament WHERE id = ?", id).
+		Scan(&t.ID, &t.Name, &t.Prize, &t.StartDate, &t.EndDate)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, err
+	}
+
+	return &t, nil
+}
+
+func (r *tournamentRepository) DistributePrizeTx(tx *sql.Tx, id int64) error {
+	_, err := tx.Exec("CALL distribute_tournament_prizes(?)", id)
+	return err
+}
+func (r *tournamentRepository) Begin() (*sql.Tx, error) {
+	return r.db.Begin()
+}
