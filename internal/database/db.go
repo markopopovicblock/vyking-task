@@ -16,7 +16,7 @@ func runMigrations(db *sql.DB) error {
 	}
 
 	m, err := migrate.NewWithDatabaseInstance(
-		"file://internal/database/migration",
+		"file:///app/internal/database/migration",
 		"mysql", driver,
 	)
 	if err != nil {
