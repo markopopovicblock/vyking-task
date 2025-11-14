@@ -84,12 +84,12 @@ func (h *TournamentHandler) GetTournamentByID(c echo.Context) error {
 // @Tags         Tournaments
 // @Accept       json
 // @Produce      json
-// @Param        id   path      int  true  "Tournament ID"
+// @Param        tournament  body      domain.Tournament  true  "Tournament data"
 // @Success      200  {object}  domain.Tournament
 // @Failure      400  {object}  middleware.Error
 // @Failure      404  {object}  middleware.Error
 // @Failure      500  {object}  middleware.Error
-// @Router       /tournaments/finish/{id} [post]
+// @Router       /tournaments [post]
 func (h *TournamentHandler) CreateTournament(c echo.Context) error {
 	var tournament domain.Tournament
 	if err := c.Bind(&tournament); err != nil {
@@ -109,12 +109,12 @@ func (h *TournamentHandler) CreateTournament(c echo.Context) error {
 // @Tags         Tournaments
 // @Accept       json
 // @Produce      json
-// @Param        tournament  body      domain.Tournament  true  "Tournament data"
+// @Param        id   path      int  true  "Tournament ID"
 // @Success      200  {object}  domain.Tournament
 // @Failure      400  {object}  middleware.Error
 // @Failure      404  {object}  middleware.Error
 // @Failure      500  {object}  middleware.Error
-// @Router       /tournaments [post]
+// @Router       /tournaments/finish/{id} [post]
 func (h *TournamentHandler) FinishTournamentByID(c echo.Context) error {
 	id, _ := strconv.ParseInt(c.Param("id"), 10, 64)
 	tournament, err := h.service.GetTournamentByID(id)

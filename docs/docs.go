@@ -125,6 +125,66 @@ const docTemplate = `{
                 }
             }
         },
+        "/players/ranked": {
+            "get": {
+                "description": "get players ranks",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Players"
+                ],
+                "summary": "Show player ranks",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "default": 1,
+                        "description": "Page number",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "default": 10,
+                        "description": "Player Ranks per page",
+                        "name": "per_page",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/domain.PlayerRank"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/middleware.Error"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/middleware.Error"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/middleware.Error"
+                        }
+                    }
+                }
+            }
+        },
         "/players/search/{email}": {
             "get": {
                 "description": "get player by email",
@@ -327,7 +387,7 @@ const docTemplate = `{
                 }
             },
             "post": {
-                "description": "Finish a tournament",
+                "description": "Add a tournament",
                 "consumes": [
                     "application/json"
                 ],
@@ -337,7 +397,7 @@ const docTemplate = `{
                 "tags": [
                     "Tournaments"
                 ],
-                "summary": "Finish a tournament by ID",
+                "summary": "Create a tournament",
                 "parameters": [
                     {
                         "description": "Tournament data",
@@ -379,7 +439,7 @@ const docTemplate = `{
         },
         "/tournaments/finish/{id}": {
             "post": {
-                "description": "Add a tournament",
+                "description": "Finish a tournament",
                 "consumes": [
                     "application/json"
                 ],
@@ -389,7 +449,7 @@ const docTemplate = `{
                 "tags": [
                     "Tournaments"
                 ],
-                "summary": "Create a tournament",
+                "summary": "Finish a tournament by ID",
                 "parameters": [
                     {
                         "type": "integer",
@@ -499,6 +559,26 @@ const docTemplate = `{
                 },
                 "updatedAt": {
                     "type": "string"
+                }
+            }
+        },
+        "domain.PlayerRank": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "type": "integer"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "rank": {
+                    "type": "integer"
                 }
             }
         },

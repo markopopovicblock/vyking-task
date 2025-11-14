@@ -21,6 +21,7 @@ func NewPlayerHandler(e *echo.Echo, service domain.PlayerService) {
 	{
 		players.GET("", h.GetPlayers)
 		players.GET("/search/:email", h.GetPlayersByEmail)
+		players.GET("/ranked", h.GetRankedPlayers)
 		players.GET("/:id", h.GetPlayerByID)
 		players.POST("", h.CreatePlayer)
 		players.DELETE("/:id", h.DeletePlayer)
@@ -145,4 +146,34 @@ func (h *PlayerHandler) DeletePlayer(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	return c.NoContent(http.StatusNoContent)
+}
+
+// GetRankedPlayers godoc
+// @Summary      Show player ranks
+// @Description  get players ranks
+// @Tags         Players
+// @Accept       json
+// @Produce      json
+// @Param        page      query     int     false  "Page number"  default(1)
+// @Param        per_page  query     int     false  "Player Ranks per page"  default(10)
+// @Success      200  {object}  []domain.PlayerRank
+// @Failure      400  {object}  middleware.Error
+// @Failure      404  {object}  middleware.Error
+// @Failure      500  {object}  middleware.Error
+// @Router       /players/ranked [get]
+func (h *PlayerHandler) GetRankedPlayers(c echo.Context) error {
+	page, _ := strconv.Atoi(c.QueryParam("page"))
+	perPage, _ := strconv.Atoi(c.QueryParam("per_page"))
+
+	if page <= 0 {
+		page = 1
+	}
+	if perPage <= 0 {
+		perPage = 10
+	}
+	players, err := h.service.GetRankedPlayers(page, perPage)
+	if err != nil {
+		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
+	}
+	return c.JSON(http.StatusOK, players)
 }

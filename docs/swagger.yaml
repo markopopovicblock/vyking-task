@@ -14,6 +14,19 @@ definitions:
       updatedAt:
         type: string
     type: object
+  domain.PlayerRank:
+    properties:
+      balance:
+        type: integer
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      rank:
+        type: integer
+    type: object
   domain.Tournament:
     properties:
       endDate:
@@ -171,6 +184,46 @@ paths:
       summary: Show a player
       tags:
       - Players
+  /players/ranked:
+    get:
+      consumes:
+      - application/json
+      description: get players ranks
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Player Ranks per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/domain.PlayerRank'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/middleware.Error'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/middleware.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/middleware.Error'
+      summary: Show player ranks
+      tags:
+      - Players
   /players/search/{email}:
     get:
       consumes:
@@ -247,7 +300,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: Finish a tournament
+      description: Add a tournament
       parameters:
       - description: Tournament data
         in: body
@@ -274,7 +327,7 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/middleware.Error'
-      summary: Finish a tournament by ID
+      summary: Create a tournament
       tags:
       - Tournaments
   /tournaments/{id}:
@@ -314,7 +367,7 @@ paths:
     post:
       consumes:
       - application/json
-      description: Add a tournament
+      description: Finish a tournament
       parameters:
       - description: Tournament ID
         in: path
@@ -340,7 +393,7 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/middleware.Error'
-      summary: Create a tournament
+      summary: Finish a tournament by ID
       tags:
       - Tournaments
 swagger: "2.0"

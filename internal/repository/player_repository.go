@@ -71,3 +71,33 @@ func (r *playerRepository) DeleteByID(id int64) error {
 	_, err := r.db.Exec("DELETE FROM player WHERE id = ?", id)
 	return err
 }
+
+func (r *playerRepository) FindRankedPlayers(page int, perPage int) ([]domain.PlayerRank, error) {
+	offset := (page - 1) * perPage
+
+	query := `
+		WITH ranked_players AS (
+			SELECT *,
+				   RANK() OVER (ORDER BY balance DESC) AS balance_rank
+			FROM player
+	  	)
+	  	SELECT id, name, email, balance, balance_rank FROM ranked_players ORDER BY balance_rank ASC LIMIT ? OFFSET ?;
+	`
+
+	rows, err := r.db.Query(query, perPage, offset)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var players []domain.PlayerRank
+	for rows.Next() {
+		var p domain.PlayerRank
+		if err := rows.Scan(&p.ID, &p.Name, &p.Email, &p.Balance, &p.Rank); err != nil {
+			return nil, err
+		}
+		players = append(players, p)
+	}
+
+	return players, nil
+}

@@ -44,3 +44,7 @@ func (s *playerService) DeletePlayer(id int64) error {
 	}
 	return s.repo.DeleteByID(id)
 }
+
+func (s *playerService) GetRankedPlayers(page int, perPage int) ([]domain.PlayerRank, error) {
+	return s.repo.FindRankedPlayers(page, perPage)
+}
