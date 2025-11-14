@@ -39,3 +39,17 @@ func SeedTournaments(db *sql.DB, count int) ([]int, error) {
 	}
 	return tournamentIDs, nil
 }
+func SeedTournamentPlayer(db *sql.DB, tournamentIDs []int, playerIDs []int64) error {
+	for _, tournamentID := range tournamentIDs {
+		for _, playerID := range playerIDs {
+			_, err := db.Exec(`
+				INSERT INTO tournament_player (tournament_id, player_id, bet, joined_at)
+				VALUES (?, ?, ?, ?)
+			`, tournamentID, playerID, gofakeit.Number(10, 10000), time.Now())
+			if err != nil {
+				return fmt.Errorf("failed to insert tournament_player: %w", err)
+			}
+		}
+	}
+	return nil
+}

@@ -44,13 +44,18 @@ func main() {
 	switch command {
 	case "seed":
 		fmt.Println("Seeding database...")
-		_, err := seed.SeedPlayers(db, 1000)
+		playerIDs, err := seed.SeedPlayers(db, 1000)
 		if err != nil {
 			log.Fatalf("Failed to seed players: %v", err)
 		}
-		_, err = seed.SeedTournaments(db, 10)
+
+		tournamentIDs, err := seed.SeedTournaments(db, 10)
 		if err != nil {
 			log.Fatalf("Failed to seed tournaments: %v", err)
+		}
+
+		if err := seed.SeedTournamentPlayer(db, tournamentIDs, playerIDs); err != nil {
+			log.Fatalf("Failed to seed tournament players: %v", err)
 		}
 
 		fmt.Println("Seeding completed successfully!")
